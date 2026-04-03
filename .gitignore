@@ -1,0 +1,84 @@
+# ── Credentials & Secrets (NEVER commit these) ────────────────────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+**/.env
+**/.env.*
+!**/.env.example
+!.env.example
+
+# ── Node ──────────────────────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ── TypeScript build output ───────────────────────────────────────────────────
+dist/
+build/
+**/dist/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# ── Next.js ───────────────────────────────────────────────────────────────────
+dashboard/.next/
+dashboard/out/
+dashboard/.vercel/
+next-env.d.ts
+dashboard/next-env.d.ts
+
+# ── Database ──────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+prisma/migrations/dev_*/
+# Keep migrations that are committed intentionally
+# (remove the line above if you want to commit all migrations)
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ── OS & Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+.vscode/*.code-workspace
+*.suo
+*.user
+
+# ── Keys & Certificates ───────────────────────────────────────────────────────
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.asc
+
+# ── Coverage & Test Artifacts ─────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+.cache/
+tmp/
+temp/
+BLOG.md
+DEMO.md
+DEVPOST.md
+OpenClaw-Airlock.md

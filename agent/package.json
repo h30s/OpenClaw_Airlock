@@ -1,0 +1,30 @@
+{
+  "name": "openclaw-airlock-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/send-sample.ts",
+    "start": "tsx src/send-sample.ts",
+    "send:read": "tsx src/send-sample.ts read",
+    "send:label": "tsx src/send-sample.ts label",
+    "send:comment": "tsx src/send-sample.ts comment",
+    "send:merge": "tsx src/send-sample.ts merge",
+    "send:blocked": "tsx src/send-sample.ts blocked",
+    "agent:langchain": "tsx src/langchain-runner.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.38",
+    "@langchain/openai": "^1.4.1",
+    "axios": "^1.8.4",
+    "dotenv": "^16.4.7",
+    "langchain": "^1.2.39",
+    "uuid": "^11.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

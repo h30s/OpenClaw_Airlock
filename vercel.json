@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "projects": [
+    {
+      "name": "openclaw-airlock-dashboard",
+      "root": "dashboard",
+      "framework": "nextjs"
+    }
+  ],
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- dashboard/ backend/ agent/"
+}

@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Intent {
+  id                  String    @id @default(uuid())
+  agentId             String
+  action              String
+  targetService       String
+  parameters          Json
+  requestedOperation  String
+  resourceId          String
+  targetRef           String?
+  humanSummary        String
+  expectedSideEffect  String
+  policyContext       Json
+  agentReason         String
+  agentRiskAssessment String
+  riskTier            String
+  status              String
+  tokenId             String?
+  executionResult     Json?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  resolvedAt          DateTime?
+  resolvedBy          String?
+
+  auditEntries AuditEntry[]
+}
+
+model AuditEntry {
+  id                String    @id @default(uuid())
+  intentId          String?
+  eventType         String
+  service           String?
+  action            String?
+  resourceId        String?
+  targetRef         String?
+  endpoint          String?
+  policyRule        String?
+  providerScopes    String[]
+  tokenId           String?
+  approvalId        String?
+  humanSummary      String?
+  providerExpiresAt DateTime?
+  userId            String?
+  method            String?
+  details           Json?
+  timestamp         DateTime  @default(now())
+
+  intent Intent? @relation(fields: [intentId], references: [id])
+
+  @@index([eventType])
+  @@index([action])
+  @@index([resourceId])
+  @@index([service])
+  @@index([timestamp])
+}
+
+model RiskOverride {
+  id        String   @id @default(uuid())
+  action    String
+  tier      String
+  userId    String
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@unique([action, userId])
+}
+
+model AirlockState {
+  id       String    @id @default("singleton")
+  sealed   Boolean   @default(false)
+  sealedAt DateTime?
+  sealedBy String?
+}
+
+model ConnectedService {
+  id          String    @id @default(uuid())
+  userId      String
+  service     String
+  connected   Boolean   @default(false)
+  connectedAt DateTime?
+  scopes      String[]
+
+  @@unique([userId, service])
+}

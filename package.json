@@ -1,0 +1,23 @@
+{
+  "name": "openclaw-airlock",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "dashboard",
+    "agent"
+  ],
+  "scripts": {
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:dashboard": "npm run dev -w dashboard",
+    "dev:agent": "npm run dev -w agent",
+    "demo:read": "npm run send:read -w agent",
+    "demo:label": "npm run send:label -w agent",
+    "demo:comment": "npm run send:comment -w agent",
+    "demo:merge": "npm run send:merge -w agent",
+    "demo:blocked": "npm run send:blocked -w agent",
+    "demo:agent": "npm run agent:langchain -w agent",
+    "build": "npm run build -w backend && npm run build -w dashboard"
+  }
+}
