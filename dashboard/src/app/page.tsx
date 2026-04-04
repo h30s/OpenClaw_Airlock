@@ -88,13 +88,15 @@ export default async function Home() {
         }} />
 
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm text-emerald-400 font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Auth0 for AI Agents Hackathon — April 2026
-          </div>
+          <div className="flex flex-col items-center gap-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm text-emerald-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              Auth0 for AI Agents Hackathon — April 2026
+            </div>
 
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#141414] border border-[#1a1a2e] shadow-2xl">
-            <Shield className="w-10 h-10 text-emerald-500" aria-hidden />
+            <div className="inline-flex shrink-0 items-center justify-center w-20 h-20 rounded-2xl bg-[#141414] border border-[#1a1a2e] shadow-2xl">
+              <Shield className="w-10 h-10 text-emerald-500" aria-hidden />
+            </div>
           </div>
 
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight">
