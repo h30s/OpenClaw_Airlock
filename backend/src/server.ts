@@ -75,5 +75,18 @@ async function main(): Promise<void> {
 
 main().catch((e) => {
   console.error(e);
+  const text = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+  if (
+    text.includes("Can't reach database server") &&
+    text.includes("supabase.co") &&
+    text.includes(":5432")
+  ) {
+    console.error(
+      "\n[Airlock] Render (and many hosts) cannot reach Supabase direct DB (db.*.supabase.co:5432) over the network.\n" +
+        "In Supabase: Project Settings → Database → Connection string → use the pooler host (e.g. *.pooler.supabase.com).\n" +
+        "For Prisma + Transaction pooler (port 6543), append: ?pgbouncer=true&connection_limit=1\n" +
+        "Set that full URI as DATABASE_URL on Render. See https://supabase.com/docs/guides/database/connecting-to-postgres#connecting-with-prisma\n"
+    );
+  }
   process.exit(1);
 });

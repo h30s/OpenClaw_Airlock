@@ -194,6 +194,22 @@ For mobile/trusted-device approvals, `POST /api/intents/:id/approve/async` initi
 
 ---
 
+## Deployment (Render — backend + Supabase)
+
+Render cannot reliably reach Supabase’s **direct** Postgres hostname (`db.<project>.supabase.co:5432`). If `DATABASE_URL` uses that host, Prisma fails at startup with **“Can’t reach database server”**.
+
+1. In Supabase: **Project Settings → Database → Connection string**.
+2. Choose the **pooler** connection (host like `aws-0-<region>.pooler.supabase.com`), not `db.<project>.supabase.co`.
+3. For **Transaction pooling** (port **6543**), append query params Prisma expects:  
+   `?pgbouncer=true&connection_limit=1`  
+   (add `&sslmode=require` if needed).
+4. Paste the full URI into Render as **`DATABASE_URL`**, then redeploy.
+5. Apply the schema once (`npx prisma db push` from your machine against that database, or run SQL from the Supabase SQL editor) if tables are missing.
+
+Details: [Supabase — Connecting with Prisma](https://supabase.com/docs/guides/database/connecting-to-postgres#connecting-with-prisma).
+
+---
+
 ## Deployment (Vercel)
 
 See `dashboard/vercel.json`. Required Vercel environment variables:
