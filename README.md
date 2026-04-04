@@ -203,8 +203,10 @@ Render cannot reliably reach Supabase’s **direct** Postgres hostname (`db.<pro
 3. For **Transaction pooling** (port **6543**), append query params Prisma expects:  
    `?pgbouncer=true&connection_limit=1`  
    (add `&sslmode=require` if needed).
-4. Paste the full URI into Render as **`DATABASE_URL`**, then redeploy.
-5. Apply the schema once (`npx prisma db push` from your machine against that database, or run SQL from the Supabase SQL editor) if tables are missing.
+4. Paste the full URI into Render as **`DATABASE_URL`**. It must be set for **both** the build and the runtime (Render exposes the same env to the build command by default).
+5. The backend **`npm run build`** runs **`prisma migrate deploy`** first, which creates tables (`AirlockState`, `Intent`, etc.) on a fresh database. Push the repo with `backend/prisma/migrations/` included, then redeploy.
+
+If you ever need to apply schema manually: `cd backend && npx prisma migrate deploy` (with `DATABASE_URL` set), or `npx prisma db push` for a throwaway dev DB only.
 
 Details: [Supabase — Connecting with Prisma](https://supabase.com/docs/guides/database/connecting-to-postgres#connecting-with-prisma).
 
