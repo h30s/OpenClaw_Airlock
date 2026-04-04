@@ -46,6 +46,14 @@ async function main(): Promise<void> {
     res.json({ ok: true, service: "openclaw-airlock-backend" });
   });
 
+  app.get("/", (_req, res) => {
+    res.json({
+      service: "openclaw-airlock-backend",
+      health: "/health",
+      note: "API routes under /api/* require Auth0 Bearer JWT or agent key where documented.",
+    });
+  });
+
   app.use(
     "/api/intents",
     intentsRouter(processor, agentApiKeyMiddleware, userJwtMiddleware)
