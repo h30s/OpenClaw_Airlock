@@ -345,7 +345,7 @@ export default function SetupPage() {
           <div className="flex items-center gap-3">
             <code className="text-sm font-mono text-emerald-400">{AIRLOCK_API}</code>
             <span className="text-xs text-[#6b7280]">
-              (set NEXT_PUBLIC_AIRLOCK_API to change)
+              (set NEXT_PUBLIC_AIRLOCK_URL to change)
             </span>
           </div>
           <div className="mt-3 flex items-center gap-2">

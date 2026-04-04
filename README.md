@@ -214,7 +214,7 @@ Details: [Supabase — Connecting with Prisma](https://supabase.com/docs/guides/
 
 ## Deployment (Vercel)
 
-See `dashboard/vercel.json`. Required Vercel environment variables:
+See `dashboard/vercel.json`. Set these in the Vercel project (Environment Variables); do **not** put dynamic hosts in `rewrites` — the dashboard calls the backend using **`NEXT_PUBLIC_AIRLOCK_URL`** (see `dashboard/src/lib/constants.ts`).
 
 ```
 AUTH0_SECRET
@@ -223,7 +223,7 @@ AUTH0_ISSUER_BASE_URL
 AUTH0_CLIENT_ID
 AUTH0_CLIENT_SECRET
 AUTH0_AUDIENCE
-NEXT_PUBLIC_AIRLOCK_API
+NEXT_PUBLIC_AIRLOCK_URL   # e.g. https://openclaw-airlock.onrender.com (no trailing slash)
 ```
 
 ---
