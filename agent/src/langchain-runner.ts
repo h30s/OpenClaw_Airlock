@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./load-env.js";
 import axios from "axios";
 import { ChatOpenAI } from "@langchain/openai";
 import type { BaseMessage } from "@langchain/core/messages";

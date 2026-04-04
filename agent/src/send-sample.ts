@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./load-env.js";
 import axios from "axios";
 import { baseIntent, type IntentPayload } from "./intent.js";
 
