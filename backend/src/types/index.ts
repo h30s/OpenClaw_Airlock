@@ -90,4 +90,7 @@ export type WsEventName =
   | "approval:denied"
   | "action:executed"
   | "airlock:sealed"
-  | "airlock:unsealed";
+  | "airlock:unsealed"
+  | "WEBHOOK_RECEIVED"
+  | "GITHUB_ISSUE_OPENED"
+  | "GITHUB_PR_UPDATED";

@@ -4,6 +4,7 @@
  * Set GITHUB_WEBHOOK_SECRET in backend/.env to enable.
  */
 
+import type { Prisma } from "@prisma/client";
 import crypto from "crypto";
 import { Router, type Request, type Response } from "express";
 import { prisma } from "../db.js";
@@ -50,7 +51,7 @@ function handleGitHubWebhook(ws: WsEmitter) {
           service: "github",
           action: event ?? "unknown",
           resourceId: String((payload.repository as Record<string, unknown>)?.full_name ?? ""),
-          details: { event, delivery, action: payload.action },
+          details: { event, delivery, action: payload.action } as Prisma.InputJsonValue,
           humanSummary: `GitHub webhook: ${event} (${String(payload.action ?? "")})`,
         },
       });
