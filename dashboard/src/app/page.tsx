@@ -7,7 +7,6 @@ import {
   Lock,
   Eye,
   Tag,
-  CheckCircle2,
   XCircle,
   ArrowRight,
   Radar,

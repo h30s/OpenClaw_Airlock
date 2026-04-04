@@ -584,12 +584,10 @@ function AuditView({
   audit,
   onExport,
   onExportPdf,
-  onError: _onError,
 }: {
   audit: AuditRow[];
   onExport: () => void;
   onExportPdf: (rows: AuditRow[]) => void;
-  onError: (e: string) => void;
 }) {
   const [serviceFilter, setServiceFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
@@ -852,7 +850,6 @@ function DecisionCard({ it, expanded, onToggle, onApprove, onDeny }: {
   const c = TIER_COLORS[it.riskTier] ?? TIER_COLORS.BLOCKED;
   const isPending = it.status === "pending_approval";
   const { cibaState, cibaMessage, initiateCiba } = useCibaApproval(it.id, onApprove);
-  const isExecuted = it.status === "executed";
   const isBlocked = it.status === "blocked" || it.status === "denied";
 
   const uiSummary =
@@ -1465,7 +1462,6 @@ export function DashboardClient() {
               audit={audit}
               onExport={() => { downloadAuditExport().catch((e) => setError(String(e))); }}
               onExportPdf={printAuditPdf}
-              onError={setError}
             />
           </div>
         )}
