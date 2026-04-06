@@ -4,7 +4,7 @@
 
 Risk-tiered policy engine, Auth0 Token Vault delegated exchange, real-time Authorization X-Ray dashboard, governance overrides, CIBA async approval, and full audit trail with export.
 
----
+
 
 ## Architecture
 
@@ -71,7 +71,7 @@ Risk-tiered policy engine, Auth0 Token Vault delegated exchange, real-time Autho
 | `slack_dm_user`      | RED          | **Yes (human)**   | `im:write`            |
 
 
----
+
 
 ## Monorepo layout
 
@@ -83,7 +83,7 @@ Risk-tiered policy engine, Auth0 Token Vault delegated exchange, real-time Autho
 | `agent/`     | `send-sample` CLI + LangChain runner with full GitHub / Gmail / Slack tools        |
 
 
----
+
 
 ## Prerequisites
 
@@ -91,7 +91,7 @@ Risk-tiered policy engine, Auth0 Token Vault delegated exchange, real-time Autho
 - PostgreSQL (`docker compose up -d` from repo root)
 - Auth0 tenant (free tier works) — see `.env.example` for variable list
 
----
+
 
 ## Quick start
 
@@ -119,7 +119,7 @@ npm run dev -w dashboard # http://localhost:3000
 
 1. **Dev without Auth0 UI:** set `AUTH0_BYPASS=true` in `dashboard/.env.local`, `MOCK_TOKEN_VAULT=true` and `GITHUB_DEV_TOKEN` in `backend/.env`.
 
----
+
 
 ## Sample intents (from repo root)
 
@@ -137,7 +137,6 @@ Or run the LangChain agent (needs `OPENAI_API_KEY`):
 npm run demo:agent
 ```
 
----
 
 ## Auth0 integration
 
@@ -169,7 +168,6 @@ When an operator approves a RED intent from the dashboard:
 
 For mobile/trusted-device approvals, `POST /api/intents/:id/approve/async` initiates an Auth0 CIBA request. The dashboard polls `GET /api/intents/:id/approve/async/status` until Auth0 returns the authorisation code, then the Airlock executes the intent.
 
----
 
 ## API surface (PRD §10)
 
@@ -192,7 +190,6 @@ For mobile/trusted-device approvals, `POST /api/intents/:id/approve/async` initi
 | `PUT`  | `/api/airlock/connectors/:service`      | Bearer JWT | Mark service connected                 |
 
 
----
 
 ## Deployment (Render — backend + Supabase)
 
@@ -210,7 +207,6 @@ If you ever need to apply schema manually: `cd backend && npx prisma migrate dep
 
 Details: [Supabase — Connecting with Prisma](https://supabase.com/docs/guides/database/connecting-to-postgres#connecting-with-prisma).
 
----
 
 ## Deployment (Vercel)
 
@@ -225,17 +221,6 @@ AUTH0_CLIENT_SECRET
 AUTH0_AUDIENCE
 NEXT_PUBLIC_AIRLOCK_URL   # e.g. https://openclaw-airlock.onrender.com (no trailing slash)
 ```
-
----
-
-## Hackathon demo path
-
-> GitHub read (GREEN) → label/comment (AMBER) → merge to protected branch  
-> **(RED + dashboard step-up approve → Auth0 Token Vault exchange → execute → clear token)**
-
-Socket.io real-time events at `/ws`: `INTENT_RECEIVED`, `TOKEN_REQUESTED`, `TOKEN_EXCHANGED`, `ACTION_EXECUTED`, `INTENT_DENIED`, `AIRLOCK_SEALED`.
-
----
 
 ## License
 
